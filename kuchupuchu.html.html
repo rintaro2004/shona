@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(180deg,#fff7b3,#ffd54f);
+font-family:'Baloo 2', cursive;
+overflow:hidden;
+text-align:center;
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+color:#ff4d88;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* sparkle */
+
+.sparkle{
+position:absolute;
+font-size:14px;
+animation:sparkle 3s linear infinite;
+}
+
+@keyframes sparkle{
+0%{opacity:0; transform:scale(0);}
+50%{opacity:1; transform:scale(1);}
+100%{opacity:0; transform:scale(0);}
+}
+
+/* minion gif */
+
+.minion{
+width:200px;
+margin-bottom:10px;
+}
+
+/* text */
+
+h1{
+font-family:'Pacifico', cursive;
+font-size:42px;
+margin:10px;
+color:#333;
+}
+
+#message{
+color:#444;
+margin-bottom:10px;
+}
+
+/* buttons */
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:20px;
+margin:10px;
+cursor:pointer;
+transition:0.3s;
+position:relative;
+}
+
+#yes{
+background:#ff4d88;
+color:white;
+font-size:24px;
+}
+
+#no{
+background:#555;
+color:white;
+font-size:20px;
+position:absolute;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* result */
+
+#result{
+font-size:34px;
+color:#ff2e74;
+margin-top:20px;
+}
+
+/* confetti */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0);}
+100%{transform:translateY(110vh) rotate(720deg);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img class="minion" id="minion" src="https://media.giphy.com/media/du3J3cXyzhj75IOgvA/giphy.gif">
+
+<h1 id="question">Will you be my Valentine? 💌</h1>
+
+<div id="message"></div>
+
+<div id="buttons">
+
+<button id="yes">Yes 💖</button> <button id="no">No 😤</button>
+
+</div>
+
+<div id="result"></div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9c7b59.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let yesSize=24;
+
+const yesBtn=document.getElementById("yes");
+const noBtn=document.getElementById("no");
+
+const message=document.getElementById("message");
+const minion=document.getElementById("minion");
+
+/* move NO button away */
+
+function moveButton(){
+
+const x=Math.random()*(window.innerWidth-100);
+const y=Math.random()*(window.innerHeight-100);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+yesSize+=6;
+yesBtn.style.fontSize=yesSize+"px";
+
+message.innerText="choro tum , you dont love me only 😢 try again";
+
+minion.src="https://media.giphy.com/media/l3vRlT2k2L35Cnn5C/giphy.gif";
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+/* YES button */
+
+yesBtn.onclick=function(){
+
+document.getElementById("buttons").style.display="none";
+document.getElementById("question").style.display="none";
+message.style.display="none";
+
+minion.src="https://media.giphy.com/media/111ebonMs90YLu/giphy.gif";
+
+document.getElementById("result").innerText="awww my kuchu puchu muchu level 5000 💕 I LOVE YOU SO MUCHHH 🥺💖";
+
+for(let i=0;i<150;i++){
+
+let confetti=document.createElement("div");
+confetti.className="confetti";
+
+confetti.style.left=Math.random()*100+"vw";
+confetti.style.background=["red","pink","yellow","blue","purple"][Math.floor(Math.random()*5)];
+confetti.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(confetti);
+
+}
+
+}
+
+/* floating hearts */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},400);
+
+/* sparkles */
+
+setInterval(()=>{
+
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),3000);
+
+},300);
+
+</script>
+
+</body>
+</html>
